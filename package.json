@@ -1,25 +1,57 @@
 {
-  "name": "sinkhole-worker",
+  "name": "@frontiersh/sinkhole",
   "version": "0.1.0",
   "type": "module",
-  "private": true,
+  "description": "Zero-infrastructure email trap for development and staging, on Cloudflare Workers",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/frontier-sh/sinkhole.git"
+  },
+  "homepage": "https://github.com/frontier-sh/sinkhole#readme",
+  "keywords": [
+    "email",
+    "mail-trap",
+    "cloudflare-workers",
+    "hono",
+    "d1"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "sinkhole": "bin/sinkhole.mjs"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/assets",
+    "migrations",
+    "bin",
+    "template"
+  ],
   "scripts": {
     "dev": "npm run build && wrangler dev",
-    "build": "vite build && vite build --mode client && cp -r public/* dist/assets/ 2>/dev/null || true",
-    "deploy": "wrangler d1 migrations apply sinkhole-db --remote && wrangler deploy",
-    "db:migrate": "wrangler d1 migrations apply sinkhole-db --local",
-    "db:migrate:prod": "wrangler d1 migrations apply sinkhole-db --remote"
-  },
-  "dependencies": {
-    "hono": "^4.6.0",
-    "partyserver": "^0.4.1"
+    "build": "vite build && vite build --mode client && (cp -r public/* dist/assets/ 2>/dev/null || true)",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:migrate:prod": "wrangler d1 migrations apply DB --remote",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "npm run types -- --check && tsc --noEmit",
+    "prepack": "npm run build",
+    "release": "node scripts/release.mjs",
+    "types": "npm run build && wrangler types --strict-vars=false --include-main-module=false --env-file=.dev.vars.example"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20241230.0",
-    "@tailwindcss/vite": "^4.1.18",
-    "tailwindcss": "^4.1.18",
-    "typescript": "^5.7.0",
-    "vite": "^6.0.0",
-    "wrangler": "^4.64.0"
+    "@tailwindcss/vite": "^4.3.5",
+    "hono": "^5.0.3",
+    "partyserver": "^0.5.10",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

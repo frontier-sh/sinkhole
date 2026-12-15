@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
       plugins: [tailwindcss()],
       build: {
         outDir: './dist/assets',
-        rollupOptions: {
+        rolldownOptions: {
           input: ['./src/client/styles/main.css'],
           output: {
             assetFileNames: '[name].[ext]',
@@ -19,12 +19,23 @@ export default defineConfig(({ mode }) => {
     };
   }
 
+  // The Worker is bundled into one self-contained file: installations run it
+  // straight from the npm package, where hono and partyserver aren't installed.
   return {
     plugins: [tailwindcss()],
+    ssr: {
+      noExternal: true,
+      target: 'webworker',
+      // Pick the same package builds wrangler would (e.g. nanoid's browser
+      // build, not its node:crypto one).
+      resolve: {
+        conditions: ['workerd', 'worker', 'browser', 'module', 'import'],
+      },
+    },
     build: {
       outDir: './dist',
       ssr: true,
-      rollupOptions: {
+      rolldownOptions: {
         input: './src/index.ts',
         external: ['cloudflare:workers'],
         output: {

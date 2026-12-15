@@ -1,0 +1,30 @@
+{
+  "name": "sinkhole",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "sinkhole check",
+    "deploy": "sinkhole check && wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
+    "check": "sinkhole check"
+  },
+  "dependencies": {
+    "@frontiersh/sinkhole": "0.1.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "cloudflare": {
+    "bindings": {
+      "GITHUB_CLIENT_ID": {
+        "description": "Client ID of the GitHub OAuth App people sign in with. Its callback URL is https://<your-worker>.<your-subdomain>.workers.dev/auth/github/callback."
+      },
+      "GITHUB_CLIENT_SECRET": {
+        "description": "Client secret of that GitHub OAuth App."
+      },
+      "GITHUB_ALLOWED_ORG": {
+        "description": "GitHub organization whose members can sign in, e.g. your-org."
+      }
+    }
+  }
+}
