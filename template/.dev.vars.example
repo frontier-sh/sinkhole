@@ -1,0 +1,15 @@
+# Secrets. Copy to .dev.vars for local development; in production set each
+# with `npx wrangler secret put <NAME>`.
+
+# GitHub OAuth App people sign in with. Its callback URL is
+# https://<your-worker>.<your-subdomain>.workers.dev/auth/github/callback
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+# GitHub organization whose members can sign in
+GITHUB_ALLOWED_ORG=
+
+# Optional: restrict sign-in to one team (format: org/team-slug)
+# GITHUB_ALLOWED_TEAM=
+
+# Skip GitHub sign-in entirely (local development only; never in production)
+# DISABLE_AUTH=true

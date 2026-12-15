@@ -1,0 +1,52 @@
+// Your Sinkhole's Cloudflare config. This file is yours: rename the Worker and
+// its resources, add a database_id, routes or vars as you like. Sinkhole itself
+// comes from the @frontiersh/sinkhole package, so updating Sinkhole never
+// touches this file. `sinkhole check` (run before every build and deploy) tells
+// you if a new Sinkhole version needs a binding added here.
+{
+  "name": "sinkhole",
+  "compatibility_date": "2026-12-08",
+  "main": "node_modules/@frontiersh/sinkhole/dist/index.js",
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // D1 database. Cloudflare provisions it by name on the first deploy.
+  // Sinkhole's migrations ship with the package and are applied by
+  // `npm run deploy`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sinkhole-db",
+      "migrations_dir": "node_modules/@frontiersh/sinkhole/migrations"
+    }
+  ],
+
+  // R2 storage for attachments
+  "r2_buckets": [
+    {
+      "binding": "ATTACHMENTS",
+      "bucket_name": "sinkhole-attachments"
+    }
+  ],
+
+  // Durable Object that pushes new emails to open inboxes in real time
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REALTIME",
+        "class_name": "RealtimeServer"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_classes": ["RealtimeServer"]
+    }
+  ],
+
+  // Sinkhole's static assets, from the package
+  "assets": {
+    "directory": "node_modules/@frontiersh/sinkhole/dist/assets"
+  }
+}

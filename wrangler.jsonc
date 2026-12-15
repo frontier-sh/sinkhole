@@ -1,6 +1,10 @@
+// Config for developing Sinkhole itself. Installations use their own copy of
+// template/wrangler.jsonc; a binding, Durable Object migration or
+// compatibility_date change here must be made there too (test/cli.test.mjs
+// checks they match).
 {
 	"name": "sinkhole",
-	"compatibility_date": "2026-02-24",
+	"compatibility_date": "2026-12-08",
 	"main": "./dist/index.js",
 	"workers_dev": true,
 	"preview_urls": false,
@@ -8,8 +12,6 @@
 		{
 			"binding": "DB",
 			"database_name": "sinkhole-db",
-			// Replace with your database_id from `wrangler d1 create sinkhole-db`
-			"database_id": "",
 			"migrations_dir": "migrations"
 		}
 	],
